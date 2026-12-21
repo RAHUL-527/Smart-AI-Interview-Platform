@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg p-4">
+                
+                <h3 class="text-center text-primary mb-4">
+                    Upload Your Resume
+                </h3>
+
+                <p class="text-muted text-center">
+                    Upload your resume in PDF or DOCX format. 
+                    Our AI system will extract skills automatically.
+                </p>
+
+                <!-- Upload Form -->
+                <form method="POST" enctype="multipart/form-data">
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            Select Resume File
+                        </label>
+                        <input type="file" 
+                               name="resume" 
+                               class="form-control" 
+                               accept=".pdf,.docx" 
+                               required>
+                        <small class="text-muted">
+                            Supported formats: PDF, DOCX
+                        </small>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            Upload & Analyze
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Display Extracted Skills -->
+            {% if skills %}
+            <div class="card shadow mt-4 p-4">
+                <h4 class="text-success text-center mb-3">
+                    Extracted Skills
+                </h4>
+
+                <p class="text-center">
+                    {{ skills }}
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

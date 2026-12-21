@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 text-center">
+        
+        <h2 class="mb-4 text-primary">Aptitude Test Result</h2>
+
+        <h4>Your Score:</h4>
+        <h1 class="display-4 text-success mb-4">
+            {{ score }}
+        </h1>
+
+        {% if score >= 80 %}
+            <div class="alert alert-success">
+                Excellent performance! You have strong aptitude skills.
+            </div>
+        {% elif score >= 50 %}
+            <div class="alert alert-warning">
+                Good effort! You can improve with more practice.
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                Keep practicing. Improvement is always possible!
+            </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{{ url_for('start_interview') }}" class="btn btn-primary btn-lg">
+                Proceed to AI Interview
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

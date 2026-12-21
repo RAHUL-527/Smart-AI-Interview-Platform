@@ -1,0 +1,11 @@
+flask
+flask-mysqldb
+mysqlclient
+spacy
+scikit-learn
+opencv-python
+mediapipe
+numpy
+pandas
+PyPDF2
+python-docx

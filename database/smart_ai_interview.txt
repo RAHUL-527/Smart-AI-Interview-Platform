@@ -1,0 +1,193 @@
+Database: `smart_ai_interview`
+
+
+CREATE TABLE `aptitude_questions` (
+  `id` int(11) NOT NULL,
+  `question` text NOT NULL,
+  `option_a` varchar(255) DEFAULT NULL,
+  `option_b` varchar(255) DEFAULT NULL,
+  `option_c` varchar(255) DEFAULT NULL,
+  `option_d` varchar(255) DEFAULT NULL,
+  `correct_option` char(1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `aptitude_questions`
+--
+
+INSERT INTO `aptitude_questions` (`id`, `question`, `option_a`, `option_b`, `option_c`, `option_d`, `correct_option`) VALUES
+(1, '75% of 300 is equal to…?', '300% of 100', '150% of 150', '2/3 of 400', '¾ of 350', 'B'),
+(2, 'Probability: If a dice and a coin are tossed, the chance of getting 6 on the dice and tail on the coin is…', '1/8', '1/12', '1/7', '2/3', 'A'),
+(3, 'Out of all 2-digit numbers between 10 and 99, the probability that a number chosen at random is not divisible by 7 is…', '12/90', '13/90', '78/90', '77/90', 'C'),
+(4, 'A rectangular garden has length 20 m and width 15 m. What is its area?', '300 m²', '275 m²', '250 m²', '325 m²', 'A'),
+(5, 'Complete the analogy: Book is to Reading as Fork is to…', 'Writing', 'Eating', 'Cooking', 'Cutting', 'B'),
+(6, 'Which number comes next in the series: 2, 6, 12, 20, 30, …?', '40', '42', '36', '38', 'A'),
+(7, 'If all cats are animals and some animals are pets, is it necessarily true that some cats are pets?', 'Yes', 'No', 'Cannot determine', 'All of the above', 'C'),
+(8, 'Were you a bird, you ______________ in the sky.', 'would fly', 'shall fly', 'should fly', 'shall have flown', 'A'),
+(9, 'Which of these fractions is largest?', '3/8', '5/12', '4/11', '2/5', 'D'),
+(10, 'If the ratio of boys to girls in a class is 3:2 and there are 18 boys, how many girls are there?', '10', '12', '15', '18', 'B');
+
+-- --------------------------------------------------------
+
+CREATE TABLE `aptitude_results` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `score` int(11) DEFAULT NULL,
+  `taken_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+CREATE TABLE `final_scores` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `aptitude_score` float DEFAULT NULL,
+  `interview_score` float DEFAULT NULL,
+  `final_score` float DEFAULT NULL,
+  `ranking` int(11) DEFAULT NULL,
+  `evaluated_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- --------------------------------------------------------
+
+CREATE TABLE `interview_analysis` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `eye_contact_score` float DEFAULT NULL,
+  `confidence_score` float DEFAULT NULL,
+  `noise_level` float DEFAULT NULL,
+  `device_detected` tinyint(1) DEFAULT 0,
+  `recorded_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- --------------------------------------------------------
+
+CREATE TABLE `resumes` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `file_path` varchar(255) DEFAULT NULL,
+  `extracted_skills` text DEFAULT NULL,
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for table `aptitude_questions`
+--
+ALTER TABLE `aptitude_questions`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `aptitude_results`
+--
+ALTER TABLE `aptitude_results`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `final_scores`
+--
+ALTER TABLE `final_scores`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `interview_analysis`
+--
+ALTER TABLE `interview_analysis`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `resumes`
+--
+ALTER TABLE `resumes`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `aptitude_questions`
+--
+ALTER TABLE `aptitude_questions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `aptitude_results`
+--
+ALTER TABLE `aptitude_results`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `final_scores`
+--
+ALTER TABLE `final_scores`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `interview_analysis`
+--
+ALTER TABLE `interview_analysis`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `resumes`
+--
+ALTER TABLE `resumes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `aptitude_results`
+--
+ALTER TABLE `aptitude_results`
+  ADD CONSTRAINT `aptitude_results_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `final_scores`
+--
+ALTER TABLE `final_scores`
+  ADD CONSTRAINT `final_scores_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `interview_analysis`
+--
+ALTER TABLE `interview_analysis`
+  ADD CONSTRAINT `interview_analysis_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `resumes`
+--
+ALTER TABLE `resumes`
+  ADD CONSTRAINT `resumes_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+COMMIT;

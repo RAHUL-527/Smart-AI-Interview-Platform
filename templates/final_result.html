@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+
+        <h2 class="text-center text-primary mb-4">
+            Final Assessment Report
+        </h2>
+
+        {% if result %}
+
+            <!-- Score Summary -->
+            <div class="row text-center mb-4">
+
+                <div class="col-md-4">
+                    <div class="card border-success shadow-sm p-3">
+                        <h5 class="text-success">Aptitude Score</h5>
+                        <h2>{{ result.aptitude_score }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-primary shadow-sm p-3">
+                        <h5 class="text-primary">Interview Score</h5>
+                        <h2>{{ result.interview_score }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-dark shadow-sm p-3">
+                        <h5 class="text-dark">Final Score</h5>
+                        <h2>{{ result.final_score }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-success shadow-sm p-3">
+                        <h5 class="text-success">Eye Contact Score</h5>
+                        <h2>{{ result.eye_contact_score }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-primary shadow-sm p-3">
+                        <h5 class="text-primary">Confidence Score</h5>
+                        <h2>{{ result.interview_score }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-dark shadow-sm p-3">
+                        <h5 class="text-dark">Noise Level Score</h5>
+                        <h2>{{ result.final_score }}</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Performance Analysis -->
+            <div class="text-center mt-4">
+
+                {% if result.final_score >= 80 %}
+                    <div class="alert alert-success">
+                        <h4>Excellent Performance</h4>
+                        You demonstrate strong technical and communication skills.
+                    </div>
+                {% elif result.final_score >= 50 %}
+                    <div class="alert alert-warning">
+                        <h4>Good Performance</h4>
+                        You meet basic requirements but there is room for improvement.
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">
+                        <h4>Needs Improvement</h4>
+                        Further preparation is recommended to improve performance.
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- Ranking (Optional if available) -->
+            {% if result.ranking %}
+                <div class="text-center mt-3">
+                    <h5>Your Ranking: {{ result.ranking }}</h5>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="alert alert-info text-center">
+                No assessment results found. Please complete the aptitude test and interview.
+            </div>
+        {% endif %}
+
+        <!-- Back to Dashboard -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
